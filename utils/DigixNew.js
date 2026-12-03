@@ -1,11 +1,9 @@
-
-export const DigixNew = (message) => {
-
-    si (!message) retourner null ;
+const DigixNew = (message) => {
+    if (!message) return null;
 
     const content = message.viewOnceMessageV2?.message || message;
-    
-    retourner le contenu ;
-}
+
+    return content;
+};
 
 export default DigixNew;
