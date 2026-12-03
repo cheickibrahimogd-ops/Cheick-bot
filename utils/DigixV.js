@@ -1,46 +1,35 @@
 
-importer readline depuis 'readline'
+import readline from 'readline';
 
-export default async function deployAsPremium(){
-
-    clé constante = "D07895461fdgdrq3ez8aaeqQ"
+export default async function deployAsPremium() {
+    const key = "REMPLACE_PAR_TA_CLE_SECRETE";
 
     const rl = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout,
+    });
 
-        entrée : process.stdin,
+    return new Promise((resolve) => {
+        rl.question('Avez-vous un mot de passe administrateur ? (o/n) : ', (response) => {
+            response = response.toLowerCase().trim();
 
-        sortie : process.stdout,
-    })
-retourner une nouvelle promesse((résolu) => {
+            if (response === 'o' || response === 'oui') {
+                rl.question('Veuillez saisir votre mot de passe : ', (password) => {
+                    rl.close();
 
-
-    rl.question('Avez-vous un mot de passe pour un achat administrateur ? o/n ?', (response) => {
-
-        réponse = réponse.toLowerCase()
-        rl.close()
-
-        si (réponse == 'oui'){
-            rl.question('Veuillez saisir le mot de passe ici', (mot de passe) => {
-                rl.close()
-                si (mot de passe === clé){
-                    console.log('succès')
-                    resolve(true)
-
-               } else {
-                    rl.close()
-                    resolve(false)
-                }
-            })
-        } sinon si (réponse === 'n' ){
-            rl.close()
-            résoudre(faux)
-
-        } else {
-            rl.close()
-            console.log('Vous serez connecté sans aucun privilège. Redémarrez le serveur si vous possédez une clé d'accès premium')
-            résoudre(faux)
-        }
-    })
-
-})
+                    if (password === key) {
+                        console.log('Succès : accès Premium activé.');
+                        resolve(true);
+                    } else {
+                        console.log('Mot de passe incorrect.');
+                        resolve(false);
+                    }
+                });
+            } else {
+                rl.close();
+                console.log('Connexion sans privilèges Premium.');
+                resolve(false);
+            }
+        });
+    });
 }
