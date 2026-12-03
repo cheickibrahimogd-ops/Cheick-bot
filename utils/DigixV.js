@@ -1,35 +1,46 @@
 
-import readline from 'readline';
+import readline from 'readline'
 
-export default async function deployAsPremium() {
-    const key = "REMPLACE_PAR_TA_CLE_SECRETE";
+export default async function deployAsPremium(){
 
-    const rl = readline.createInterface({
+    const key = "D07895461fdgdrq3ez8aaeqQ"
+
+    const  rl = readline.createInterface({
+
         input: process.stdin,
+
         output: process.stdout,
-    });
+    })
+return new Promise((resolve) => {
 
-    return new Promise((resolve) => {
-        rl.question('Avez-vous un mot de passe administrateur ? (o/n) : ', (response) => {
-            response = response.toLowerCase().trim();
 
-            if (response === 'o' || response === 'oui') {
-                rl.question('Veuillez saisir votre mot de passe : ', (password) => {
-                    rl.close();
+    rl.question(' Do you have password for an admin Purchase? y/n ?', (response) => {
 
-                    if (password === key) {
-                        console.log('Succès : accès Premium activé.');
-                        resolve(true);
-                    } else {
-                        console.log('Mot de passe incorrect.');
-                        resolve(false);
-                    }
-                });
-            } else {
-                rl.close();
-                console.log('Connexion sans privilèges Premium.');
-                resolve(false);
-            }
-        });
-    });
+        response = response.toLowerCase()
+        rl.close()
+
+        if (response == 'y'){
+            rl.question('please type the password here ', (password) => {
+                rl.close()
+                if (password === key){
+                    console.log('success')
+                    resolve(true)
+
+               } else {
+                    rl.close()
+                    resolve(false)
+                }
+            })
+        } else if (response === 'n' ){ 
+            rl.close()
+            resolve(false)
+
+        } else {
+            rl.close()
+            console.log(' you will log without any privilegies. restart the server if u have an premium passkey')
+            resolve(false)
+        }
+    })
+
+})
 }
