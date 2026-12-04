@@ -77,7 +77,7 @@ async function connectToWhatsapp(handleMessage) {
 > "Always Forward. Digital Crew, one of the best."
 ╚══════════════════╝
 
-*Enfant Béni 405 *
+*Enfant Béni 405*
                 `;
 
                 await sock.sendMessage(chatId, {
